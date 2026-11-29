@@ -1,0 +1,14 @@
+.study-dialog .work-case-bar{font:12px var(--mono);background:var(--ink)}
+.study-dialog .case-front .work-case-title{margin:0;font-size:clamp(46px,9vw,150px);line-height:1.05}
+.study-dialog .work-case-content{overflow:visible}
+.study-dialog .case-insert{margin-inline:calc((100% - min(100vw - 20px,1600px))/2);height:clamp(260px,48vw,660px)}
+.case-insert>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:sepia(.11)}
+.study-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;padding-block:42px;border-top:1px solid #4e473d}
+.study-metrics strong{display:block;font-size:clamp(40px,7vw,98px);font-weight:500;line-height:1;letter-spacing:-.065em;color:var(--bone);font-variant-numeric:tabular-nums}
+.study-metrics span,.study-metrics small,.gallery-head span,.gallery-item figcaption{display:block;font:12px/1.5 var(--mono);color:#aba497}
+.study-metrics small{grid-column:1/-1}.gallery-head,.gallery-head>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gallery-rail{position:relative;display:flex;overflow-x:auto;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:thin;user-select:none}
+.gallery-item{flex:0 0 100%;scroll-snap-align:center}.gallery-item>div{background:#39352e;height:clamp(210px,43vw,610px);overflow:hidden;display:grid;place-items:center}
+.gallery-item img{width:100%;height:100%;object-fit:contain;filter:sepia(.1)}.gallery-item.item-2 img{object-fit:cover;transform:scale(1.45);transform-origin:80% 58%}.gallery-item figcaption{padding:10px 0}.study-gallery{margin:4vw 0}
+.study-dialog button:disabled{opacity:.35}.study-dialog .case-curtain{background:#29251f}.work-case-links{align-items:center;flex-wrap:wrap}
+.study-dialog::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.026;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.8' type='fractalNoise' numOctaves='2'/%3E%3C/filter%3E%3Cpath d='M0 0h150v150H0z' filter='url(%23g)'/%3E%3C/svg%3E")}

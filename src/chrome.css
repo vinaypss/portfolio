@@ -1,0 +1,5 @@
+.nav-roll{display:inline-grid;vertical-align:baseline}.nav-roll span{grid-area:1/1}.nav-roll span:first-child{visibility:hidden}
+.profile-contact .talk-display{display:inline-block;font:550 clamp(48px,9vw,155px)/1 var(--sans);letter-spacing:-.075em}
+.talk-display span{font-size:.4em;vertical-align:top;margin-left:.18em}
+.resume-section{position:relative;overflow:hidden}
+.opening-sheet .intro-copy{font-size:50px;height:50px;line-height:1}

@@ -1,0 +1,12 @@
+#projects .car-shot{background:#232522 url('/art/work-car.webp') center / cover no-repeat}
+#projects[data-layout=pinned] .project-shot{width:min(59vw,calc((100svh - 235px)*1.778 + 4vw));padding:clamp(82px,11vh,130px) 2vw 16px;background:linear-gradient(90deg,transparent,#131715ce 12%,#141714f2);justify-content:stretch;align-content:center}
+#projects[data-layout=pinned] .shot-image{height:auto;aspect-ratio:16/9}
+#projects .shot-read{transition:translate .18s ease-out}
+#projects .drive-opening{text-shadow:0 2px 22px #191714}
+@media(max-width:760px) and (orientation:portrait){
+ #projects .car-shot{background-image:url('/art/work-car-portrait.webp')}
+ #projects[data-layout=pinned] .project-shot{inset:48svh 0 0;width:100%;padding:8px 5vw 10px;background:linear-gradient(transparent,#181916 6%);align-content:center}
+ #projects[data-layout=pinned] .shot-image{height:min(19svh,50vw);aspect-ratio:auto}
+ #projects .road-sound{top:calc(48svh - 38px)}
+}
+@media(max-height:560px) and (orientation:landscape){#projects[data-layout=pinned] .project-shot{width:50vw;padding:76px 2vw 6px}#projects[data-layout=pinned] .shot-image{height:20svh;aspect-ratio:auto}}

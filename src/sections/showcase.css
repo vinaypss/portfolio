@@ -1,0 +1,82 @@
+.work-reel{--side:38%;--edge:clamp(18px,3.6vw,66px);position:relative;isolation:isolate;background:var(--ink);color:var(--bone)}
+.reel-track,.work-shot{position:relative}
+.work-reel[data-layout=pinned] .reel-track{touch-action:pan-y}
+.work-shot{background:#1c1915;overflow:hidden}
+.car-shot{height:100svh;min-height:430px}
+.work-reel[data-layout=pinned],.work-reel[data-layout=pinned] .reel-track{height:100svh}
+.work-reel[data-layout=pinned] .car-shot{position:absolute;inset:0;min-height:0}
+.road-stage{position:absolute;inset:0 var(--side) 0 0;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#5b4c3d,#2d2720 68%,#211e19)}
+.road-stage canvas,.road-plan{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.road-stage[data-rendered] .road-plan{visibility:hidden}
+.drive-opening,.road-sign{position:absolute;right:0;width:var(--side);top:50%;transform:translateY(-50%);padding:0 var(--edge)}
+.drive-opening{z-index:1;background:#1c1915}
+.drive-opening h2{margin:0;font:540 clamp(58px,6.5vw,125px)/.92 var(--sans);letter-spacing:-.067em}
+.drive-opening h2 em{display:block;font:italic 400 1.12em/.94 var(--serif);color:#dfcbb2}
+.drive-opening p{color:#c2b9ac;line-height:1.45;margin:24px 0}
+.road-sign small,.shot-kicker,.shot-tags,.reel-nav>span,.road-sound button,.shot-alternate>span{font:10px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.road-sign small{color:#ef9b73}.road-sign strong{display:block;font:italic 400 clamp(32px,4vw,65px)/1 var(--serif);margin-top:12px}
+.reel-nav{position:absolute;z-index:5;inset:clamp(75px,10vh,102px) var(--edge) auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.reel-nav>span,.road-sound button{padding:9px 13px;border-radius:18px;background:#191611eb;color:var(--bone)}
+.reel-nav>div,.road-sound button{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.reel-nav button,.shot-read,.road-sound button{color:var(--bone);border:1px solid #897a64;background:#211d17}
+.reel-nav button{width:38px;height:38px;border-radius:50%;font-size:17px}
+.reel-nav button:disabled{opacity:.4}
+.road-sound{position:absolute;left:var(--edge);bottom:24px;z-index:3}
+.engine-wave{display:flex;align-items:center;gap:2px}.engine-wave i{width:2px;height:5px;background:#ed9d73}.engine-wave i:nth-child(2n){height:11px}
+.engine-control[data-playing=true] i{animation:motor-wave .4s ease-in-out infinite alternate}.engine-control[data-playing=true] i:nth-child(2n){animation-delay:-.2s}
+@keyframes motor-wave{to{transform:scaleY(.35)}}
+.project-shot{padding:28px var(--edge);display:grid;grid-template-columns:1.8fr 1fr;align-content:center;gap:12px 8px;min-height:76svh}
+.work-reel[data-layout=pinned] .project-shot{position:absolute;inset:0 0 0 auto;width:var(--side);min-height:0;padding-top:100px;z-index:2}
+.shot-image,.shot-alternate{display:block;border:0;overflow:hidden;padding:0;background:#322e27;color:var(--bone);text-align:left}
+.shot-image,.shot-alternate{height:clamp(86px,23svh,260px);position:relative}
+.shot-alternate{grid-row:1;grid-column:2}
+.shot-alternate>img,.shot-travel,.project-art,.project-art img,.project-art canvas{width:100%;height:100%;display:block;object-fit:cover}
+.shot-alternate>span{position:absolute;inset:auto 0 0;padding:12px 8px 6px;background:linear-gradient(transparent,#171410ed);display:flex;align-items:center;justify-content:space-between;font-size:9px}
+.shot-alternate>span i{display:none}.shot-alternate>span b{font-size:15px}
+.project-art{position:relative;overflow:hidden}.project-art canvas{position:absolute;inset:0;opacity:0;pointer-events:none}
+.shot-caption{grid-row:2;grid-column:1/-1}
+.shot-kicker{color:#ddc6af;margin:10px 0}.shot-kicker span{color:#f39569;margin-right:10px}
+.shot-caption h3{font:520 clamp(42px,4.25vw,84px)/.98 var(--sans);letter-spacing:-.064em;margin:0 0 12px}
+.shot-summary{margin:0;max-width:42ch;font:400 clamp(16px,1.25vw,22px)/1.4 var(--sans);color:var(--bone)}
+.shot-tags{color:#b0a496;margin:12px 0 18px}
+.shot-read{padding:10px 16px;display:inline-flex;align-items:center;gap:16px;border-radius:25px;font-size:14px}
+.shot-read span{color:#ed9d73}
+.case-front>.project-art{height:100%;width:100%}
+@media(max-width:720px) and (orientation:portrait){
+ .work-reel{--road-height:53svh;--side:100%}
+ .road-stage{inset:0 0 auto;height:var(--road-height)}
+ .drive-opening,.road-sign{top:var(--road-height);transform:none;padding:clamp(22px,4vh,50px) var(--edge)}
+ .drive-opening h2{font-size:clamp(40px,12vw,76px)}.drive-opening h2 em{display:inline}
+ .drive-opening p{margin:14px 0}
+ .reel-nav{inset:68px var(--edge) auto}.reel-nav button{width:33px;height:33px}
+ .road-sound{bottom:auto;top:calc(var(--road-height) - 39px)}
+ .work-reel[data-layout=pinned] .project-shot{inset:var(--road-height) 0 0;width:100%;padding:12px var(--edge);gap:5px}
+ .shot-image,.shot-alternate{height:clamp(65px,13svh,150px)}
+ .shot-caption h3{font-size:clamp(32px,8.4vw,52px);margin-bottom:6px}
+ .shot-kicker{margin:5px 0}.shot-tags{margin:6px 0 9px;font-size:9px}.shot-summary{font-size:15px;line-height:1.25}
+ .shot-read{padding:8px 13px;font-size:13px}
+}
+@media(max-height:610px) and (orientation:landscape){
+ .work-reel{--side:44%}.reel-nav{top:61px}.work-reel[data-layout=pinned] .project-shot{padding:83px 18px 8px;gap:3px}
+ .shot-image,.shot-alternate{height:17svh}.shot-caption h3{font-size:30px;margin-bottom:4px}
+ .shot-summary{font-size:13px;line-height:1.2}.shot-kicker,.shot-tags{font-size:8px;margin:4px 0}.shot-read{padding:5px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.engine-control[data-playing=true] i{animation:none}}
+.car-shot .drive-opening{z-index:2;inset:0;width:100%;padding:0;transform:none;background:transparent;pointer-events:none}
+.drive-opening #projects-heading{position:absolute;top:clamp(138px,20svh,220px);left:var(--edge);font-size:clamp(55px,8.2vw,145px);pointer-events:auto;mix-blend-mode:normal}
+.drive-opening #projects-heading em{display:inline;color:var(--bone)}
+.drive-opening .shot-read{position:absolute;left:var(--edge);bottom:clamp(24px,5svh,55px);pointer-events:auto;color:var(--bone);background:#131b1b9e;border-color:#cabda455}
+.car-shot[data-opening=true] .road-sound{top:auto;left:auto;right:var(--edge);bottom:clamp(24px,5svh,55px)}
+.film-vehicle:before{content:'';position:absolute;left:16%;top:68%;width:70%;height:11%;transform:rotate(-4deg);border-radius:50%;background:radial-gradient(ellipse,#131511b8,transparent 73%)}
+.film-vehicle:after{content:'';position:absolute;z-index:-1;left:14%;top:72%;width:73%;height:7%;transform:rotate(-4deg);background:radial-gradient(ellipse,#0c110ee6,transparent 72%);filter:blur(2px)}
+@media(max-aspect-ratio:1/1){.film-vehicle:before{top:57%;height:6%;left:12%;width:77%}}
+@media(max-aspect-ratio:1/1){.film-vehicle:after{top:59%;height:4%}}
+@media(max-width:430px){.drive-opening .shot-read{font-size:12px;padding:8px 10px;gap:5px}.car-shot[data-opening=true] .road-sound button{font-size:9px}}
+
+/* The main still leads each arrival; the second plate stays within thumb reach. */
+.car-shot .road-sign{visibility:hidden}
+.work-reel[data-layout=pinned] .shot-image{grid-column:1/-1;grid-row:1;height:clamp(140px,30svh,350px)}
+.work-reel[data-layout=pinned] .shot-alternate{align-self:end;justify-self:end;width:clamp(76px,8vw,126px);height:clamp(52px,7.5svh,85px);margin:0 9px 9px 0;border:1px solid #bdb19b;box-shadow:0 3px 14px #16141166}
+.work-reel[data-layout=pinned] .shot-alternate>span{justify-content:flex-end;font-size:0;padding:3px 6px}
+@media(max-width:720px) and (orientation:portrait){.work-reel[data-layout=pinned] .shot-image{height:clamp(74px,15svh,155px)}}
+@media(max-height:610px){.work-reel[data-layout=pinned] .shot-image{height:18svh}.work-reel[data-layout=pinned] .shot-alternate{height:8svh}}

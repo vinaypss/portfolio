@@ -1,0 +1,85 @@
+.switchback-climb {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: #302e27;
+  --night: .14;
+  --mist: .1;
+  --dawn: 0;
+  --flare: 0;
+}
+.climb-camera {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 43%;
+  transform: perspective(1000px) rotateX(var(--lift, 0deg)) scale(1.035);
+}
+.climb-night { opacity: var(--night); }
+.climb-marker text {
+  font: 600 17px var(--mono);
+  letter-spacing: 1px;
+  fill: #ede8df;
+}
+.climb-haze,.climb-sunrise,.switchback-climb::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.climb-haze {
+  opacity: var(--mist);
+  background:
+    radial-gradient(ellipse at 12% 38%,#afc3bf 0,transparent 40%),
+    radial-gradient(ellipse at 83% 14%,#b6beb3 0,transparent 30%),
+    linear-gradient(166deg,transparent 49%,#899895 61%,transparent 72%);
+  transform: translateY(calc(var(--night) * -8%)) scale(1.15);
+}
+.climb-sunrise {
+  top: 46px;
+  opacity: calc(.48 + var(--dawn) * .52);
+  background: linear-gradient(180deg,rgba(8,22,40,var(--night)),transparent 50%),
+    url('/art/opening-landscape.webp') center top / 100% auto no-repeat;
+  mask-image: linear-gradient(177deg,#161311 0%,#161311 8%,transparent 36%);
+}
+.climb-sunrise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--dawn);
+  background: radial-gradient(ellipse at 71% 5%,#ffe0ad 0%,#e8ac7966 12%,transparent 46%);
+}
+.switchback-climb::after {
+  content: '';
+  opacity: var(--flare);
+  background: radial-gradient(ellipse at 50% 37%,#fae8bc 0%,#e9b27cc7 30%,#c8804c33 72%);
+}
+.car-shot .road-sign, .climb-summit {
+  z-index: 1;
+  color: var(--bone);
+  text-shadow: 0 2px 18px #182020;
+  pointer-events: none;
+}
+.car-shot .road-sign strong { text-wrap: balance; }
+.climb-summit {
+  position: absolute;
+  top: 28%;
+  left: var(--edge);
+  visibility: hidden;
+}
+.climb-summit span {font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase;}
+.climb-summit p {margin: 10px 0 0; font: italic 400 clamp(62px,9vw,150px)/.95 var(--serif); letter-spacing: -.04em;}
+.summit-wipe {
+  position: absolute;
+  inset: -1px 0;
+  z-index: 7;
+  pointer-events: none;
+  background: #ede3d1;
+  clip-path: inset(100% 0 0 0);
+}
+#skills > .section-sheet {background: #ede3d1;}
+@media(max-width:720px) and (orientation:portrait) {
+  .climb-summit {top: 61%;}
+  .car-shot .road-sign {top: 64%;}
+}
